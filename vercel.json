@@ -1,0 +1,9 @@
+{
+  "regions": ["hkg1", "sin1"],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

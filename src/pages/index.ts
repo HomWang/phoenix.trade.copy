@@ -1,0 +1,11 @@
+export { default as Home } from "./Home";
+export { default as Trader } from "./Trader";
+export { default as Discover } from "./Discover";
+export { default as Futures } from "./Futures";
+export { default as TradingData } from "./TradingData";
+export { default as Settings } from "./Settings";
+export { default as MyAssets } from "./MyAssets";
+export { default as MyPositions } from "./MyPositions";
+export { default as MyStrategies } from "./MyStrategies";
+export { default as MyFavorites } from "./MyFavorites";
+export { default as InviteRewards } from "./InviteRewards";

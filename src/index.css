@@ -1,0 +1,604 @@
+/* Tailwind CSS v4 配置 */
+@import "tailwindcss";
+@import "react-grid-layout/css/styles.css";
+
+/* 自定义主题配置 */
+/* stylelint-disable-next-line at-rule-no-unknown */
+@theme {
+  /* 自定义断点 */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-phone: 768px;
+  --breakpoint-xl: 1200px;
+
+  /* 自定义字体大小 */
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+
+  /* Binance 配色方案 */
+  /* 背景色 */
+  --color-bg-primary: #181a20; /* 主背景 */
+  --color-bg-secondary: #181a20; /* 次级背景 */
+  --color-bg-tertiary: #1e2329; /* 卡片背景 */
+  --color-bg-hover: #2b3139; /* 悬停背景 */
+
+  /* 边框色 */
+  --color-border-primary: #2b3139; /* 主边框 */
+  --color-border-secondary: #474d57; /* 次级边框 */
+
+  /* 文字色 */
+  --color-text-primary: #eaecef; /* 主文字 */
+  --color-text-secondary: #848e9c; /* 次级文字 */
+  --color-text-tertiary: #5e6673; /* 三级文字 */
+
+  /* 品牌色 */
+  --color-primary: #e8b36f; /* Binance 黄 */
+  --color-primary-hover: #f0b90b;
+  --color-primary-active: #c99400; /* 按钮背景色 */
+  --color-btn-bg: #181a20;
+  --color-btn-default: #2b3139;
+
+  /* 交易颜色 - Buy/Long/Profit (绿色) */
+  --color-buy: #0ecb81;
+  --color-long: #0ecb81;
+  --color-profit: #0ecb81;
+  --color-positive: #0ecb81;
+
+  /* 交易颜色 - Sell/Short/Loss (红色) */
+  --color-sell: #f6465d;
+  --color-short: #f6465d;
+  --color-loss: #f6465d;
+  --color-negative: #f6465d;
+
+  /* 自定义动画 */
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* 动画关键帧 */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* 自定义字体大小工具类 */
+.text-fs12 {
+  font-size: 12px;
+}
+
+.text-fs14 {
+  font-size: 14px;
+}
+
+.text-fs16 {
+  font-size: 16px;
+}
+
+.text-fs18 {
+  font-size: 18px;
+}
+
+.text-fs20 {
+  font-size: 20px;
+}
+
+.text-fs24 {
+  font-size: 24px;
+}
+
+.text-fs26 {
+  font-size: 26px;
+}
+
+.text-fs28 {
+  font-size: 28px;
+}
+
+.text-fs32 {
+  font-size: 32px;
+}
+
+.text-fs36 {
+  font-size: 36px;
+}
+
+.text-fs48 {
+  font-size: 48px;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+/* Ant Design Message 暗色主题 - 币安风格 */
+.ant-message .ant-message-notice-content {
+  background: #1e2329 !important;
+  color: #eaecef !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.48) !important;
+  border: 1px solid #2b3139 !important;
+}
+
+.ant-message .ant-message-success .anticon {
+  color: #0ecb81 !important;
+}
+
+.ant-message .ant-message-error .anticon {
+  color: #f6465d !important;
+}
+
+.ant-message .ant-message-info .anticon {
+  color: #1890ff !important;
+}
+
+.ant-message .ant-message-warning .anticon {
+  color: #faad14 !important;
+}
+
+/* 4. Corrección SVG para Antd icons */
+svg {
+  vertical-align: initial;
+}
+
+/* ==================== Ant Design 全局样式 ==================== */
+
+/* Tabs 全局样式 - 币安风格 */
+.ant-tabs-nav {
+  margin: 0 !important;
+  background-color: transparent !important;
+}
+
+.ant-tabs-nav::before {
+  /* border-bottom: none !important; */
+}
+
+.ant-tabs-tab {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 16px !important;
+  margin: 0 !important;
+  color: #848e9c !important;
+}
+
+.ant-tabs-tab:hover {
+  color: #eaecef !important;
+}
+
+.ant-tabs-tab-active {
+  background-color: transparent !important;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #e8b36f !important;
+}
+
+.trader-tabs--mobile .ant-table-pagination.ant-pagination {
+  margin: 12px 0 !important;
+}
+
+/* H5 下 Tabs 标题字体大小 */
+.trader-tabs--mobile .ant-tabs-tab,
+.trader-tabs--mobile .ant-table-cell {
+  padding: 7px 8px !important;
+}
+.trader-tabs--mobile .ant-tabs-tab,
+.trader-tabs--mobile .ant-tabs-tab .ant-tabs-tab-btn {
+  font-size: 12px !important;
+}
+
+.trader-tabs--mobile .ant-table-cell,
+.trader-tabs--mobile .ant-table-column-title {
+  font-size: 12px !important;
+}
+
+.ant-tabs-ink-bar {
+  background: #e8b36f !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+}
+
+.drag-handle {
+  cursor: move;
+  user-select: none;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: rgba(232, 179, 111, 0.15) !important;
+  border: 1px dashed #e8b36f !important;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  border-right: 2px solid rgba(232, 179, 111, 0.6);
+  border-bottom: 2px solid rgba(232, 179, 111, 0.6);
+}
+
+.ant-tabs-nav-wrap {
+  border-bottom: 1px solid #2b3139 !important;
+}
+
+/* Table 全局样式 - 币安风格 */
+.ant-table {
+  font-size: 12px;
+  background-color: transparent !important;
+  color: #eaecef !important;
+}
+
+.ant-table-thead > tr > th {
+  font-size: 12px;
+  padding: 6px 8px !important;
+  background-color: var(--color-bg-primary) !important;
+  color: #848e9c !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #2b3139 !important;
+}
+
+.ant-table-thead > tr > th:first-child {
+  border-top-left-radius: 0 !important;
+}
+
+.ant-table-thead > tr > th:last-child {
+  border-top-right-radius: 0 !important;
+}
+
+.ant-table-tbody > tr > td {
+  font-size: 12px;
+  background-color: var(--color-bg-primary) !important;
+  color: #eaecef !important;
+  border-bottom: 1px solid #2b3139 !important;
+}
+
+.ant-table-tbody > tr {
+  background-color: var(--color-bg-primary) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: rgba(43, 49, 57, 0.3) !important;
+}
+
+.ant-table-container {
+  background-color: var(--color-bg-primary) !important;
+}
+
+/* 滑块样式 */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #eab308;
+  cursor: pointer;
+  border: 2px solid #0b0e11;
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #eab308;
+  cursor: pointer;
+  border: 2px solid #0b0e11;
+}
+
+/* 自定义 Tabs 样式 */
+.custom-tabs .ant-tabs-nav {
+  margin: 0 !important;
+  background-color: transparent !important;
+}
+
+.custom-tabs .ant-tabs-nav::before {
+  border-bottom: 1px solid #2b3139 !important;
+}
+
+.custom-tabs .ant-tabs-tab {
+  color: #848e9c !important;
+  padding: 8px 16px !important;
+}
+
+.custom-tabs .ant-tabs-tab:hover {
+  color: #eaecef !important;
+}
+
+.custom-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #eab308 !important;
+}
+
+.custom-tabs .ant-tabs-ink-bar {
+  background: #eab308 !important;
+}
+
+/* 全宽 Tabs 样式 - 每个tab占50% */
+.custom-tabs-full-width .ant-tabs-nav {
+  margin: 0 !important;
+  background-color: transparent !important;
+}
+
+.custom-tabs-full-width .ant-tabs-nav-list {
+  width: 100% !important;
+}
+
+.custom-tabs-full-width .ant-tabs-tab {
+  flex: 1 !important;
+  justify-content: center !important;
+  color: #848e9c !important;
+  padding: 8px 0 !important;
+  margin: 0 !important;
+}
+
+.custom-tabs-full-width .ant-tabs-tab:hover {
+  color: #eaecef !important;
+}
+
+.custom-tabs-full-width .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #eab308 !important;
+}
+
+.custom-tabs-full-width .ant-tabs-ink-bar {
+  background: #eab308 !important;
+}
+
+/* InputNumber 暗色主题 */
+.ant-input-number {
+  background-color: #1e2329 !important;
+  border-color: #2b3139 !important;
+  color: #eaecef !important;
+}
+
+.ant-input-number:hover,
+.ant-input-number:focus {
+  border-color: #eab308 !important;
+}
+
+.ant-input-number-input {
+  color: #eaecef !important;
+}
+
+/* Radio Button 暗色主题 */
+.ant-radio-button-wrapper {
+  background-color: #1e2329 !important;
+  border-color: #2b3139 !important;
+  color: #848e9c !important;
+}
+
+.ant-radio-button-wrapper:hover {
+  color: #eaecef !important;
+}
+
+.ant-radio-button-wrapper-checked {
+  background-color: rgba(234, 179, 15, 0.1) !important;
+  border-color: #eab308 !important;
+  color: #eab308 !important;
+}
+
+.ant-radio-button-wrapper-checked:hover {
+  color: #eab308 !important;
+}
+
+/* Slider 暗色主题 */
+.ant-slider {
+  margin: 8px 0 !important;
+}
+
+.ant-slider-rail {
+  background-color: #374151 !important;
+}
+
+.ant-slider-track {
+  background-color: #eab308 !important;
+}
+
+.ant-slider-handle {
+  background-color: #eab308 !important;
+  border-color: #eab308 !important;
+}
+
+.ant-slider-handle:hover,
+.ant-slider-handle:focus {
+  border-color: #f0b90b !important;
+}
+
+/* Checkbox 暗色主题 */
+.ant-checkbox-wrapper {
+  color: #848e9c !important;
+}
+
+.ant-checkbox-inner {
+  background-color: #1e2329 !important;
+  border-color: #2b3139 !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #eab308 !important;
+  border-color: #eab308 !important;
+}
+
+/* Button 暗色主题 */
+.ant-btn-text {
+  color: #848e9c !important;
+}
+
+.ant-btn-text:hover {
+  color: #eaecef !important;
+  background-color: rgba(43, 49, 57, 0.5) !important;
+}
+
+/* Typography 暗色主题 */
+.ant-typography {
+  color: #eaecef !important;
+}
+
+.ant-slider .ant-slider-dot-active {
+  border-color: #eab308 !important;
+}
+
+/* Dropdown 用户菜单样式 - 币安风格 */
+.user-dropdown .ant-dropdown-menu {
+  background-color: #1e2329 !important;
+  border: 1px solid #2b3139 !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.48) !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+  min-width: 200px !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item {
+  color: #eaecef !important;
+  padding: 10px 16px !important;
+  border-radius: 4px !important;
+  transition: all 0.2s !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item:hover {
+  background-color: #2b3139 !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item .anticon {
+  color: #848e9c !important;
+  font-size: 16px !important;
+  margin-right: 12px !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item-danger {
+  color: #f6465d !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item-danger:hover {
+  background-color: rgba(246, 70, 93, 0.1) !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item-danger .anticon {
+  color: #f6465d !important;
+}
+
+.user-dropdown .ant-dropdown-menu-item-divider {
+  background-color: #2b3139 !important;
+  margin: 8px 0 !important;
+}
+
+/* 隐藏所有滚动条 */
+/* Webkit 浏览器 (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: none;
+}
+
+/* IE 和 Edge (旧版) */
+* {
+  -ms-overflow-style: none;
+}
+
+/* 杠杆调整弹窗样式 */
+.leverage-modal .ant-modal-content {
+  background-color: #181a20 !important;
+  border-radius: 12px !important;
+}
+
+.leverage-modal .ant-modal-header {
+  background-color: #181a20 !important;
+}
+
+.leverage-modal .ant-modal-body {
+  background-color: #181a20 !important;
+}
+
+.leverage-modal .ant-slider-rail {
+  background-color: #2b3139 !important;
+}
+
+.leverage-modal .ant-slider-track {
+  background-color: #eab308 !important;
+}
+
+.leverage-modal .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px #eab308 !important;
+}
+
+.leverage-modal .ant-slider-mark-text {
+  color: #848e9c !important;
+  font-size: 12px !important;
+}
+
+.leverage-modal .ant-slider-mark-text-active {
+  color: #eab308 !important;
+}
+
+/* 杠杆输入框样式 */
+.leverage-input {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+.leverage-input input {
+  color: #fff !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.leverage-input .ant-input-number-suffix {
+  color: #fff !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+}
+
+.leverage-input:hover,
+.leverage-input:focus,
+.leverage-input:focus-within {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* React Grid Layout - 拖拽限制 */
+.react-grid-item {
+  cursor: default !important;
+}
+
+.react-grid-item .drag-handle {
+  cursor: move !important;
+  touch-action: none;
+  pointer-events: auto !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.react-grid-item .react-grid-no-drag {
+  cursor: default !important;
+  pointer-events: auto !important;
+}
+
+.react-grid-item .react-grid-no-drag * {
+  pointer-events: auto !important;
+}
+
+.react-grid-item > *:not(.drag-handle) {
+  cursor: default !important;
+}
+
+.react-grid-item.react-draggable-dragging .drag-handle {
+  cursor: move !important;
+}
